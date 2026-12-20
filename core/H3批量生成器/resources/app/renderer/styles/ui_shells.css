@@ -1,0 +1,798 @@
+/* ==========================================================================
+   四套全站视觉与布局设计系统 (UI Design Shells) + Ctrl+K 全局命令面板
+   与 12 套配色主题 (data-theme) 与轻量渲染模式 (data-perf-lite) 完全正交解耦
+   可选值: data-ui-shell="classic" (默认) | "davinci" | "linear" | "figma"
+   ========================================================================== */
+
+/* ==========================================================================
+   1. DaVinci 影视暗房 (非编调色工作站 · 零反光哑光 · 4px 硬朗倒角 · 底坞切换)
+   ========================================================================== */
+:root[data-ui-shell="davinci"] body {
+  flex-direction: column;
+  background: color-mix(in srgb, var(--bg) 96%, #000000);
+}
+
+:root[data-ui-shell="davinci"] .ambient-bg,
+:root[data-ui-shell="davinci"] .ambient-orb {
+  display: none !important;
+}
+
+:root[data-ui-shell="davinci"] .demo-banner {
+  order: 0;
+}
+
+:root[data-ui-shell="davinci"] .workspace {
+  order: 1;
+  min-height: 0;
+}
+
+/* 达芬奇底部非编 Dock 坞 */
+:root[data-ui-shell="davinci"] .topbar {
+  order: 2;
+  height: 46px;
+  padding: 0 14px;
+  border-bottom: none;
+  border-top: 1px solid color-mix(in srgb, var(--text) 14%, var(--bg));
+  box-shadow: none;
+  background: color-mix(in srgb, var(--bg) 82%, var(--panel));
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+:root[data-ui-shell="davinci"] .topbar::after {
+  display: none;
+}
+
+:root[data-ui-shell="davinci"] .brand-mark,
+:root[data-ui-shell="davinci"] .brand-mark img {
+  width: 24px;
+  height: 24px;
+  filter: none;
+}
+:root[data-ui-shell="davinci"] .brand-text strong {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+/* 底部非编页签：去掉花哨胶囊，改为达芬奇标志性顶部高亮线 */
+:root[data-ui-shell="davinci"] .nav-tabs {
+  height: 100%;
+  padding: 0;
+  gap: 2px;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+:root[data-ui-shell="davinci"] .nav-pill-slider {
+  display: none !important;
+}
+:root[data-ui-shell="davinci"] .nav-tab {
+  height: 100%;
+  padding: 0 14px;
+  border-radius: 0;
+  font-size: 12px;
+  font-weight: 600;
+  border-top: 2px solid transparent;
+  color: var(--muted);
+}
+:root[data-ui-shell="davinci"] .nav-tab:hover {
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+  color: var(--text);
+}
+:root[data-ui-shell="davinci"] .nav-tab.active {
+  color: var(--text);
+  border-top-color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 12%, transparent);
+}
+:root[data-ui-shell="davinci"] .nav-tab.active .svg-ic {
+  color: var(--blue-bright, var(--blue));
+  transform: none;
+}
+
+/* 全站去毛玻璃、统一 4~6px 硬朗非编暗槽面板 */
+:root[data-ui-shell="davinci"] .sidebar-projects,
+:root[data-ui-shell="davinci"] .wizard-sidebar,
+:root[data-ui-shell="davinci"] .sticky-frost-header,
+:root[data-ui-shell="davinci"] .settings-sticky-head,
+:root[data-ui-shell="davinci"] .settings-section-card,
+:root[data-ui-shell="davinci"] .seg-card,
+:root[data-ui-shell="davinci"] .acc-card,
+:root[data-ui-shell="davinci"] .tk-card,
+:root[data-ui-shell="davinci"] .wizard-card,
+:root[data-ui-shell="davinci"] .wizard-drama-card,
+:root[data-ui-shell="davinci"] .sb-seg-card,
+:root[data-ui-shell="davinci"] .sb-draft-card,
+:root[data-ui-shell="davinci"] .modal-card {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 5px !important;
+  box-shadow: none !important;
+  border: 1px solid color-mix(in srgb, var(--text) 11%, var(--bg)) !important;
+}
+
+:root[data-ui-shell="davinci"] .sidebar-projects,
+:root[data-ui-shell="davinci"] .wizard-sidebar {
+  border-radius: 0 !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  border-left: none !important;
+  background: color-mix(in srgb, var(--bg) 88%, var(--panel)) !important;
+}
+
+:root[data-ui-shell="davinci"] .sticky-frost-header,
+:root[data-ui-shell="davinci"] .settings-sticky-head,
+:root[data-ui-shell="davinci"] .tk-card-head,
+:root[data-ui-shell="davinci"] .wizard-header {
+  border-radius: 0 !important;
+  background: color-mix(in srgb, var(--bg) 76%, var(--panel)) !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 12%, var(--bg)) !important;
+}
+
+:root[data-ui-shell="davinci"] .seg-card,
+:root[data-ui-shell="davinci"] .acc-card,
+:root[data-ui-shell="davinci"] .tk-card,
+:root[data-ui-shell="davinci"] .settings-section-card,
+:root[data-ui-shell="davinci"] .wizard-card {
+  background: color-mix(in srgb, var(--panel) 94%, var(--bg)) !important;
+}
+
+:root[data-ui-shell="davinci"] .btn,
+:root[data-ui-shell="davinci"] .input-box,
+:root[data-ui-shell="davinci"] .input-area,
+:root[data-ui-shell="davinci"] .filter-pills,
+:root[data-ui-shell="davinci"] .filter-pill-btn,
+:root[data-ui-shell="davinci"] .dispatch-strat-btn,
+:root[data-ui-shell="davinci"] .project-item {
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+
+:root[data-ui-shell="davinci"] .btn {
+  background: color-mix(in srgb, var(--panel-2) 92%, var(--bg));
+  border-color: color-mix(in srgb, var(--text) 14%, var(--bg));
+}
+:root[data-ui-shell="davinci"] .btn-primary {
+  background: var(--blue) !important;
+  border-color: var(--blue) !important;
+  box-shadow: none !important;
+}
+:root[data-ui-shell="davinci"] .project-item.active,
+:root[data-ui-shell="davinci"] .wizard-drama-card.active {
+  border-left: 3px solid var(--blue) !important;
+  background: color-mix(in srgb, var(--blue) 14%, var(--panel)) !important;
+}
+
+/* ==========================================================================
+   2. Linear 极简工业 (左窄图标轨 · 1px 发丝线网格 · 高密度精密质感)
+   ========================================================================== */
+:root[data-ui-shell="linear"] body {
+  flex-direction: row;
+  letter-spacing: -0.01em;
+}
+
+:root[data-ui-shell="linear"] .ambient-orb {
+  opacity: 0.08;
+}
+
+:root[data-ui-shell="linear"] .demo-banner {
+  position: fixed;
+  top: 0;
+  left: 64px;
+  right: 0;
+  z-index: 95;
+}
+
+/* 左侧 64px 纤细竖向窄轨 */
+:root[data-ui-shell="linear"] .topbar {
+  width: 64px;
+  height: 100vh;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 10px 5px;
+  gap: 8px;
+  border-bottom: none;
+  border-right: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+  box-shadow: none;
+  background: color-mix(in srgb, var(--bg) 72%, var(--panel));
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+:root[data-ui-shell="linear"] .topbar::after {
+  display: none;
+}
+
+:root[data-ui-shell="linear"] .brand {
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 9%, transparent);
+  width: 100%;
+  justify-content: center;
+}
+:root[data-ui-shell="linear"] .brand-mark,
+:root[data-ui-shell="linear"] .brand-mark img {
+  width: 28px;
+  height: 28px;
+}
+:root[data-ui-shell="linear"] .brand-text {
+  display: none;
+}
+
+:root[data-ui-shell="linear"] .nav-tabs {
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  gap: 3px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+:root[data-ui-shell="linear"] .nav-pill-slider {
+  display: none !important;
+}
+:root[data-ui-shell="linear"] .nav-tab {
+  width: 100%;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 7px 2px;
+  border-radius: 6px;
+  font-size: 10px;
+  line-height: 1.15;
+  text-align: center;
+}
+:root[data-ui-shell="linear"] .nav-tab span:not(.nav-badge) {
+  max-width: 54px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:root[data-ui-shell="linear"] .nav-tab .nav-badge {
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  font-size: 9px;
+  padding: 0 4px;
+  min-width: 14px;
+  height: 14px;
+  line-height: 14px;
+}
+:root[data-ui-shell="linear"] .nav-tab:hover {
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+:root[data-ui-shell="linear"] .nav-tab.active {
+  background: color-mix(in srgb, var(--blue) 16%, transparent);
+  color: var(--text);
+  box-shadow: inset 2px 0 0 var(--blue);
+}
+:root[data-ui-shell="linear"] .nav-tab.active .svg-ic {
+  color: var(--blue-bright, var(--blue));
+}
+
+:root[data-ui-shell="linear"] .top-actions {
+  margin-top: auto;
+  flex-direction: column;
+  width: 100%;
+  gap: 6px;
+  align-items: center;
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--text) 9%, transparent);
+}
+:root[data-ui-shell="linear"] .wc-bar-wrap {
+  display: none;
+}
+:root[data-ui-shell="linear"] #btnModeToggle {
+  width: 100%;
+  padding: 5px 3px !important;
+  font-size: 10px !important;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.2;
+  white-space: normal;
+}
+:root[data-ui-shell="linear"] .top-update-pill {
+  width: 100%;
+  padding: 4px 2px;
+  font-size: 10px;
+  justify-content: center;
+}
+:root[data-ui-shell="linear"] .workspace {
+  flex: 1;
+  min-width: 0;
+  height: 100vh;
+}
+
+/* Linear 标志性 1px 发丝线无阴影高密度卡片 + 精密微立体按钮 */
+:root[data-ui-shell="linear"] .sidebar-projects,
+:root[data-ui-shell="linear"] .wizard-sidebar {
+  border-radius: 0 !important;
+  border-right: 1px solid color-mix(in srgb, var(--text) 10%, transparent) !important;
+  box-shadow: none !important;
+  background: color-mix(in srgb, var(--bg) 82%, var(--panel)) !important;
+}
+
+:root[data-ui-shell="linear"] .settings-section-card,
+:root[data-ui-shell="linear"] .seg-card,
+:root[data-ui-shell="linear"] .acc-card,
+:root[data-ui-shell="linear"] .tk-card,
+:root[data-ui-shell="linear"] .wizard-card,
+:root[data-ui-shell="linear"] .sb-seg-card,
+:root[data-ui-shell="linear"] .sb-draft-card,
+:root[data-ui-shell="linear"] .modal-card {
+  border-radius: 7px !important;
+  border: 1px solid color-mix(in srgb, var(--text) 10%, transparent) !important;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #ffffff 5%, transparent) !important;
+  background: color-mix(in srgb, var(--panel) 88%, var(--bg)) !important;
+}
+
+:root[data-ui-shell="linear"] .seg-card:hover,
+:root[data-ui-shell="linear"] .acc-card:hover,
+:root[data-ui-shell="linear"] .tk-card:hover {
+  border-color: color-mix(in srgb, var(--blue) 45%, color-mix(in srgb, var(--text) 12%, transparent)) !important;
+}
+
+:root[data-ui-shell="linear"] .sticky-frost-header,
+:root[data-ui-shell="linear"] .settings-sticky-head,
+:root[data-ui-shell="linear"] .tk-card-head {
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 9%, transparent) !important;
+  box-shadow: none !important;
+}
+
+:root[data-ui-shell="linear"] .btn {
+  border-radius: 6px !important;
+  border: 1px solid color-mix(in srgb, var(--text) 13%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #ffffff 8%, transparent), 0 1px 2px rgba(0, 0, 0, 0.22);
+  font-size: 12px;
+}
+:root[data-ui-shell="linear"] .btn-primary {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 3px rgba(0, 0, 0, 0.3) !important;
+}
+:root[data-ui-shell="linear"] .input-box,
+:root[data-ui-shell="linear"] .input-area,
+:root[data-ui-shell="linear"] .project-item {
+  border-radius: 6px !important;
+  border-color: color-mix(in srgb, var(--text) 11%, transparent);
+}
+:root[data-ui-shell="linear"] .project-item.active,
+:root[data-ui-shell="linear"] .wizard-drama-card.active {
+  background: color-mix(in srgb, var(--blue) 13%, transparent) !important;
+  border-color: color-mix(in srgb, var(--blue) 45%, transparent) !important;
+  box-shadow: inset 2px 0 0 var(--blue) !important;
+}
+
+/* ==========================================================================
+   3. Figma 悬浮岛屿 (悬浮药丸顶栏 · 大圆角玻璃岛 · 胶囊按钮 · 呼吸景深)
+   ========================================================================== */
+:root[data-ui-shell="figma"] body {
+  flex-direction: column;
+  padding: 10px;
+  gap: 10px;
+  background: color-mix(in srgb, var(--bg) 92%, #000000);
+}
+
+/* 顶部悬浮圆角玻璃岛 */
+:root[data-ui-shell="figma"] .topbar {
+  height: 52px;
+  padding: 0 16px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, #ffffff 14%, var(--line));
+  box-shadow:
+    0 12px 32px -8px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+:root[data-ui-shell="figma"] .nav-tabs {
+  border-radius: 999px;
+  padding: 3px;
+  border: 1px solid color-mix(in srgb, #ffffff 12%, var(--line));
+}
+:root[data-ui-shell="figma"] .nav-pill-slider {
+  top: 3px;
+  bottom: 3px;
+  border-radius: 999px;
+}
+:root[data-ui-shell="figma"] .nav-tab {
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+
+:root[data-ui-shell="figma"] .workspace {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, #ffffff 10%, var(--line-soft));
+  box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.34);
+}
+
+/* 侧边栏与主卡片全部变成带微高光描边的大圆角悬浮岛 */
+:root[data-ui-shell="figma"] .sidebar-projects,
+:root[data-ui-shell="figma"] .wizard-sidebar {
+  border-radius: 16px !important;
+  margin: 8px 0 8px 8px;
+  border: 1px solid color-mix(in srgb, #ffffff 12%, var(--line-soft)) !important;
+  box-shadow:
+    0 10px 26px -8px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+:root[data-ui-shell="figma"] .settings-section-card,
+:root[data-ui-shell="figma"] .seg-card,
+:root[data-ui-shell="figma"] .acc-card,
+:root[data-ui-shell="figma"] .tk-card,
+:root[data-ui-shell="figma"] .wizard-card,
+:root[data-ui-shell="figma"] .sb-seg-card,
+:root[data-ui-shell="figma"] .sb-draft-card,
+:root[data-ui-shell="figma"] .modal-card {
+  border-radius: 18px !important;
+  border: 1px solid color-mix(in srgb, #ffffff 12%, var(--line-soft)) !important;
+  box-shadow:
+    0 10px 28px -10px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.13) !important;
+}
+
+:root[data-ui-shell="figma"] .btn,
+:root[data-ui-shell="figma"] .filter-pills,
+:root[data-ui-shell="figma"] .filter-pill-btn,
+:root[data-ui-shell="figma"] .dispatch-strat-btn {
+  border-radius: 999px !important;
+}
+:root[data-ui-shell="figma"] .btn-primary {
+  box-shadow:
+    0 6px 18px -4px color-mix(in srgb, var(--blue) 55%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+:root[data-ui-shell="figma"] .input-box,
+:root[data-ui-shell="figma"] .input-area,
+:root[data-ui-shell="figma"] .project-item,
+:root[data-ui-shell="figma"] .wizard-drama-card {
+  border-radius: 12px !important;
+}
+
+/* ==========================================================================
+   4. 设置区：界面布局壳层 4 宫格选择器
+   ========================================================================== */
+.ui-shell-panel {
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line-soft);
+  background: color-mix(in srgb, var(--panel-2) 64%, transparent);
+}
+
+.ui-shell-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.ui-shell-panel-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ui-shell-kbd-hint {
+  font-size: 11px;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.ui-shell-kbd-hint kbd {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 10.5px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 72%, var(--panel));
+  color: var(--text);
+}
+
+.ui-shell-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 980px) {
+  .ui-shell-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ui-shell-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line-soft);
+  background: color-mix(in srgb, var(--panel) 84%, transparent);
+  cursor: pointer;
+  text-align: left;
+  color: var(--text);
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+}
+
+.ui-shell-card:hover {
+  border-color: color-mix(in srgb, var(--blue) 52%, var(--line));
+  transform: translateY(-1px);
+}
+
+.ui-shell-card.active {
+  border-color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 12%, var(--panel));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--blue) 35%, transparent);
+}
+
+.ui-shell-wireframe {
+  height: 44px;
+  border-radius: 6px;
+  border: 1px solid var(--line-soft);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  padding: 4px;
+  display: flex;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.ui-shell-wireframe.wf-davinci {
+  flex-direction: column;
+}
+.ui-shell-wireframe.wf-davinci .wf-main {
+  flex: 1;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+}
+.ui-shell-wireframe.wf-davinci .wf-bar {
+  height: 8px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--blue) 55%, transparent);
+}
+
+.ui-shell-wireframe.wf-linear {
+  flex-direction: row;
+}
+.ui-shell-wireframe.wf-linear .wf-bar {
+  width: 12px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--blue) 55%, transparent);
+}
+.ui-shell-wireframe.wf-linear .wf-main {
+  flex: 1;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+.ui-shell-wireframe.wf-figma {
+  flex-direction: column;
+  padding: 5px;
+}
+.ui-shell-wireframe.wf-figma .wf-bar {
+  height: 9px;
+  width: 68%;
+  margin: 0 auto;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--blue) 58%, transparent);
+}
+.ui-shell-wireframe.wf-figma .wf-main {
+  flex: 1;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+.ui-shell-wireframe.wf-classic {
+  flex-direction: column;
+}
+.ui-shell-wireframe.wf-classic .wf-bar {
+  height: 9px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--muted) 45%, transparent);
+}
+.ui-shell-wireframe.wf-classic .wf-main {
+  flex: 1;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+.ui-shell-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ui-shell-card-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.ui-shell-card-tag {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--blue) 16%, transparent);
+  color: var(--blue-bright, var(--blue));
+}
+
+.ui-shell-card-desc {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+/* ==========================================================================
+   5. Ctrl/Cmd + K 全局快捷命令面板 (Spotlight Command Palette)
+   ========================================================================== */
+.cmd-palette-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9800;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 11vh;
+  background: rgba(6, 10, 18, 0.56);
+  backdrop-filter: blur(var(--frost-blur, 8px));
+  -webkit-backdrop-filter: blur(var(--frost-blur, 8px));
+}
+
+.cmd-palette-overlay.open {
+  display: flex;
+}
+
+:root[data-perf-lite="1"] .cmd-palette-overlay {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(6, 10, 18, 0.76);
+}
+
+.cmd-palette-box {
+  width: min(600px, calc(100vw - 32px));
+  max-height: 68vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  border: 1px solid var(--frost-rim, var(--line));
+  background: var(--panel-solid, var(--panel));
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52);
+  overflow: hidden;
+  animation: cmdPopIn 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cmdPopIn {
+  from { opacity: 0; transform: translateY(-8px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.cmd-palette-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 15px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.cmd-palette-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  user-select: text;
+}
+
+.cmd-palette-input::placeholder {
+  color: var(--muted);
+}
+
+.cmd-palette-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cmd-palette-group {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 7px 10px 3px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cmd-palette-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  transition: background-color 0.1s ease, border-color 0.1s ease;
+}
+
+.cmd-palette-item:hover,
+.cmd-palette-item.active {
+  background: color-mix(in srgb, var(--blue) 16%, transparent);
+  border-color: color-mix(in srgb, var(--blue) 36%, transparent);
+}
+
+.cmd-palette-item-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.cmd-palette-item-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cmd-palette-item-desc {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cmd-palette-item-kbd {
+  flex-shrink: 0;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 70%, var(--panel));
+  color: var(--muted);
+}
+
+.cmd-palette-empty {
+  padding: 26px 14px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.cmd-palette-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 14px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 11px;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--bg) 45%, transparent);
+}
