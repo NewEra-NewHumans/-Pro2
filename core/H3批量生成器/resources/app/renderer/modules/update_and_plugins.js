@@ -1,6 +1,5 @@
 (function () {
-  const DEFAULT_DOC_ID = "1yB-h5v5c6UfDMmNhNfG-Hh6bsmPaBpDvfIneUEYKNDU";
-  const DEFAULT_DOC_URL = `https://docs.google.com/document/d/${DEFAULT_DOC_ID}/edit?tab=t.0`;
+  const DEFAULT_RELEASE_URL = "https://github.com/NewEra-NewHumans/-Pro2/releases/latest";
   let LAST_UPDATE_INFO = null;
 
   const escHtml = (s) =>
@@ -15,23 +14,6 @@
     if (stVer) return String(stVer).replace(/^[vV]/, "");
     const el = document.getElementById("settingsVersionText");
     return el ? el.textContent.trim().replace(/^[vV]/, "") : "26.11.12.7";
-  }
-
-  function buildTemplateText() {
-    const v = getLocalVer();
-    const today = new Date().toISOString().slice(0, 10);
-    return [
-      "软件升级文档",
-      "",
-      `最新版本: ${v}`,
-      `更新日期: ${today}`,
-      `下载链接: ${DEFAULT_DOC_URL}`,
-      "更新内容:",
-      `- [${v}] 新增云端版本更新自动检测与弹窗提醒功能`,
-      "- 修复工作流控制台双击闪退问题，整理根目录与 Mac 启动项",
-      "- 新增剧目进度流水线工具与短剧参考片拍法知识库检索",
-      "- 视频工作台支持多剧后台并行跑片、审片不抢界面与黑屏自动恢复",
-    ].join("\n");
   }
 
   function applyUpdateBadges(info) {
@@ -56,18 +38,18 @@
     if (!body) return;
     const localVer = (info && info.currentVersion) || getLocalVer();
     if (loading) {
-      body.innerHTML = `<div class="update-ver-row"><span>正在读取 Google Drive 云端升级文档...</span><span class="update-ver-chip">v${escHtml(localVer)}</span></div>`;
+      body.innerHTML = `<div class="update-ver-row"><span>正在连接 GitHub 检查最新版本...</span><span class="update-ver-chip">v${escHtml(localVer)}</span></div>`;
       return;
     }
     if (!info || info.ok !== true) {
-      const errMsg = (info && info.error) || "未能连接 Google Docs，请检查网络或点击下方「升级文档」查看";
+      const errMsg = (info && info.error) || "未能连接 GitHub，请检查网络后点「重新检测」";
       body.innerHTML = `
         <div class="update-ver-row">
           <div>
             <div class="update-ver-meta">当前本地版本</div>
             <div class="update-ver-compare"><span class="update-ver-chip">v${escHtml(localVer)}</span></div>
           </div>
-          <span class="update-status-pill is-new">⚠️ 云端暂不可用</span>
+          <span class="update-status-pill is-new">⚠️ 暂时查不到更新</span>
         </div>
         <div class="update-notes-box" style="color:var(--muted);">${escHtml(errMsg)}</div>
       `;
@@ -80,20 +62,20 @@
     const statusHtml = hasNew
       ? `<span class="update-status-pill is-new">🔔 发现新版本</span>`
       : info.unconfiguredDoc
-      ? `<span class="update-status-pill is-info">📝 待填入版本号</span>`
+      ? `<span class="update-status-pill is-info">ℹ️ 暂无发布信息</span>`
       : `<span class="update-status-pill is-ok">✅ 已是最新版本</span>`;
 
     const notesList = Array.isArray(info.notes) && info.notes.length
       ? `<ul>${info.notes.map((n) => `<li>${escHtml(n)}</li>`).join("")}</ul>`
       : info.unconfiguredDoc
-      ? `<div style="color:var(--muted);">你的 Google 升级文档目前只有标题，点击下方 <b>「复制模板」</b> 后粘贴进文档，所有人的软件即可收到更新通知。</div>`
+      ? `<div style="color:var(--muted);">GitHub 上暂时没有发布信息。</div>`
       : `<div style="color:var(--muted);">暂无额外更新说明。</div>`;
 
     body.innerHTML = `
       <div class="update-ver-row">
         <div style="min-width:0;">
           <div class="update-ver-meta">
-            <span>当前版本 → 云端最新版本</span>
+            <span>当前版本 → GitHub 最新版本</span>
             ${dateBadge}
           </div>
           <div class="update-ver-compare">
@@ -111,12 +93,23 @@
         ${notesList}
       </div>
       <div style="font-size:11.5px;color:var(--muted);padding:8px 11px;border-radius:9px;background:color-mix(in srgb,var(--green) 8%,var(--panel-2));border:1px solid color-mix(in srgb,var(--green) 24%,var(--line-soft));line-height:1.55;">
-        🛡️ <b>商业级无损覆盖升级</b>：点击下方「导入升级包覆盖升级」选择新版 <code>.zip</code>，自动备份旧程序并 <b>100% 保留</b>你的短剧项目、记忆库、知识库与账号登录态。
+        🛡️ <b>无损覆盖升级</b>：点下方「一键下载并升级」自动从 GitHub 下载升级包、校验后覆盖安装，<b>100% 保留</b>你的短剧项目、记忆库、知识库与账号登录态；也可手动下载后用「导入升级包」升级。
       </div>
       <div id="updateUpgradeProgressBox" style="display:none;font-size:12px;padding:10px 12px;border-radius:9px;background:var(--panel-2);border:1px solid var(--line-soft);line-height:1.6;"></div>
     `;
     if (dlBtn) {
-      dlBtn.style.display = hasNew || (info.downloadUrl && info.downloadUrl !== info.docUrl) ? "inline-flex" : "none";
+      const label = dlBtn.querySelector("span");
+      if (hasNew && info.canAutoUpdate) {
+        dlBtn.style.display = "inline-flex";
+        if (label) label.textContent = "⬇️ 一键下载并升级";
+        dlBtn.onclick = () => window.oneClickGithubUpdate && window.oneClickGithubUpdate();
+      } else if (hasNew) {
+        dlBtn.style.display = "inline-flex";
+        if (label) label.textContent = "打开 GitHub 下载";
+        dlBtn.onclick = () => window.openCloudUpdateDownload && window.openCloudUpdateDownload();
+      } else {
+        dlBtn.style.display = "none";
+      }
     }
   }
 
@@ -128,23 +121,7 @@
         const reqPayload = Object.assign({ silent: !manual }, mockPayload || {});
         res = await window.h3Studio.checkAppUpdate(reqPayload);
       } else {
-        // 兼容未重启的旧窗口：直接通过渲染进程拉取公开 Google Docs 纯文本
-        const resp = await fetch(`https://docs.google.com/document/d/${DEFAULT_DOC_ID}/export?format=txt&t=${Date.now()}`, { cache: "no-store" });
-        const raw = resp.ok ? await resp.text() : "";
-        const mVer = raw.match(/(?:最新版本|版本号?|version)\s*[:：]\s*[vV]?([0-9]{2}\.[0-9]{2}(?:\.[0-9A-Za-z_-]+)*)/i);
-        const latest = mVer ? mVer[1].trim() : "";
-        const localV = getLocalVer();
-        res = {
-          ok: resp.ok,
-          currentVersion: localV,
-          latestVersion: latest || localV,
-          hasUpdate: Boolean(latest && latest !== localV && latest > localV),
-          unconfiguredDoc: !latest,
-          updateDate: ((raw.match(/(?:更新日期|日期)\s*[:：]\s*([0-9./-]+)/i) || [])[1] || "").trim(),
-          downloadUrl: DEFAULT_DOC_URL,
-          docUrl: DEFAULT_DOC_URL,
-          notes: raw.split(/\r?\n/).map((s) => s.trim()).filter((s) => /^[-•*]/.test(s)).map((s) => s.replace(/^[-•*]\s*/, "")),
-        };
+        res = { ok: false, currentVersion: getLocalVer(), error: "当前窗口版本较旧，请重启工作台后再检查更新（更新源已切换到 GitHub）" };
       }
       if (res && typeof res === "object" && "hasUpdate" in res) {
         LAST_UPDATE_INFO = res;
@@ -189,7 +166,7 @@
   }
 
   function openCloudUpdateDoc() {
-    const url = (LAST_UPDATE_INFO && LAST_UPDATE_INFO.docUrl) || DEFAULT_DOC_URL;
+    const url = (LAST_UPDATE_INFO && LAST_UPDATE_INFO.docUrl) || DEFAULT_RELEASE_URL;
     if (window.h3Studio && typeof window.h3Studio.openBrowserLogin === "function") {
       window.h3Studio.openBrowserLogin(url);
     } else {
@@ -198,7 +175,7 @@
   }
 
   function openCloudUpdateDownload() {
-    const url = (LAST_UPDATE_INFO && (LAST_UPDATE_INFO.downloadUrl || LAST_UPDATE_INFO.docUrl)) || DEFAULT_DOC_URL;
+    const url = (LAST_UPDATE_INFO && (LAST_UPDATE_INFO.downloadUrl || LAST_UPDATE_INFO.docUrl)) || DEFAULT_RELEASE_URL;
     if (window.h3Studio && typeof window.h3Studio.openBrowserLogin === "function") {
       window.h3Studio.openBrowserLogin(url);
     } else {
@@ -206,23 +183,20 @@
     }
   }
 
-  async function copyUpdateDocTemplate() {
-    const txt = buildTemplateText();
-    try {
-      await navigator.clipboard.writeText(txt);
-      if (typeof showToast === "function") showToast("已复制升级文档标准内容，可直接粘贴到 Google Docs", "success");
-    } catch {
-      const ta = document.createElement("textarea");
-      ta.value = txt;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      ta.remove();
-      if (typeof showToast === "function") showToast("已复制升级文档标准内容，可直接粘贴到 Google Docs", "success");
+  window.checkCloudUpdateNow = checkCloudUpdateNow;
+  function showUpgradeResult(box, res) {
+    if (!box) return;
+    if (res && res.ok) {
+      box.innerHTML = `<div style="color:var(--green);font-weight:700;margin-bottom:4px;">✅ 覆盖升级完成：v${escHtml(res.oldVersion || "")} → v${escHtml(res.newVersion || res.latestVersion || "")}</div>` +
+        `<div style="color:var(--muted);">已更新 ${Number(res.updatedFiles || 0)} 个程序文件、新增 ${Number(res.addedFiles || 0)} 个文件；已 100% 保护跳过 ${Number(res.skippedProtected || 0)} 项个人资料。</div>` +
+        `<div style="margin-top:8px;"><button class="btn btn-primary" onclick="window.h3Studio.relaunchApp && window.h3Studio.relaunchApp()" style="height:30px;padding:0 12px;font-size:12px;">🚀 立即重启进入新版</button></div>`;
+      if (typeof showToast === "function") showToast(`✅ 已升级至 v${res.newVersion || res.latestVersion}，点击重启即可生效`, "success");
+    } else {
+      box.innerHTML = `<span style="color:var(--red);">❌ 升级失败：${escHtml((res && res.error) || "未知错误")}</span>`;
+      if (typeof showToast === "function") showToast("升级失败：" + ((res && res.error) || "未知错误"), "error");
     }
   }
 
-  window.checkCloudUpdateNow = checkCloudUpdateNow;
   async function importUpgradePackageZip() {
     if (!window.h3Studio || typeof window.h3Studio.importUpgradeZip !== "function") {
       if (typeof showToast === "function") showToast("当前窗口版本较旧，请重启工作台后再使用一键覆盖升级", "warning");
@@ -241,17 +215,7 @@
         if (box) box.style.display = "none";
         return;
       }
-      if (res.ok) {
-        if (box) {
-          box.innerHTML = `<div style="color:var(--green);font-weight:700;margin-bottom:4px;">✅ 覆盖升级完成：v${escHtml(res.oldVersion || "")} → v${escHtml(res.newVersion || "")}</div>` +
-            `<div style="color:var(--muted);">已更新 ${Number(res.updatedFiles || 0)} 个程序文件、新增 ${Number(res.addedFiles || 0)} 个文件；已 100% 保护跳过 ${Number(res.skippedProtected || 0)} 项个人资料。</div>` +
-            `<div style="margin-top:8px;"><button class="btn btn-primary" onclick="window.h3Studio.relaunchApp && window.h3Studio.relaunchApp()" style="height:30px;padding:0 12px;font-size:12px;">🚀 立即重启进入新版</button></div>`;
-        }
-        if (typeof showToast === "function") showToast(`✅ 已升级至 v${res.newVersion}，点击重启即可生效`, "success");
-      } else {
-        if (box) box.innerHTML = `<span style="color:var(--red);">❌ 升级失败：${escHtml(res.error || "未知错误")}</span>`;
-        if (typeof showToast === "function") showToast("升级失败：" + (res.error || "未知错误"), "error");
-      }
+      showUpgradeResult(box, res);
     } catch (err) {
       if (box) box.innerHTML = `<span style="color:var(--red);">❌ 升级异常：${escHtml(err.message || err)}</span>`;
     } finally {
@@ -259,11 +223,33 @@
     }
   }
 
+  async function oneClickGithubUpdate() {
+    if (!window.h3Studio || typeof window.h3Studio.downloadAndApplyUpdate !== "function") {
+      if (typeof showToast === "function") showToast("当前窗口版本较旧，请重启工作台后再使用一键升级", "warning");
+      return;
+    }
+    const btn = document.getElementById("btnOpenUpdateDownload");
+    const box = document.getElementById("updateUpgradeProgressBox");
+    if (btn) btn.disabled = true;
+    if (box) {
+      box.style.display = "block";
+      box.innerHTML = "⏳ 正在从 GitHub 下载升级包并校验 SHA256，随后自动覆盖升级（100% 保留个人资料）...";
+    }
+    try {
+      const res = await window.h3Studio.downloadAndApplyUpdate();
+      showUpgradeResult(box, res);
+    } catch (err) {
+      if (box) box.innerHTML = `<span style="color:var(--red);">❌ 升级异常：${escHtml(err.message || err)}</span>`;
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+  window.oneClickGithubUpdate = oneClickGithubUpdate;
+
   window.openUpdateCheckModal = openUpdateCheckModal;
   window.importUpgradePackageZip = importUpgradePackageZip;
   window.openCloudUpdateDoc = openCloudUpdateDoc;
   window.openCloudUpdateDownload = openCloudUpdateDownload;
-  window.copyUpdateDocTemplate = copyUpdateDocTemplate;
 
   const LOCAL_RELEASE_HIGHLIGHTS = {
     version: "26.12.03.4",
@@ -298,8 +284,8 @@
           latestVersion: curVer,
           hasUpdate: false,
           updateDate: LOCAL_RELEASE_HIGHLIGHTS.date,
-          downloadUrl: DEFAULT_DOC_URL,
-          docUrl: DEFAULT_DOC_URL,
+          downloadUrl: DEFAULT_RELEASE_URL,
+          docUrl: DEFAULT_RELEASE_URL,
           notes: LOCAL_RELEASE_HIGHLIGHTS.notes,
         },
         false

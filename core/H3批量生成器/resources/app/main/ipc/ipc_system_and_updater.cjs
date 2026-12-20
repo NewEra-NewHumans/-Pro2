@@ -10,6 +10,13 @@ const path = require("node:path");
 const http = require("node:http");
 const https = require("node:https");
 const { execFileSync } = require("node:child_process");
+const crypto = require("node:crypto");
+const os = require("node:os");
+const {
+  parseGithubRelease,
+  GITHUB_RELEASES_LATEST_API,
+  GITHUB_RELEASES_PAGE,
+} = require("../core/cloud_updater.cjs");
 
 function registerSystemAndUpdaterIpc({
   handle,
@@ -28,6 +35,7 @@ function registerSystemAndUpdaterIpc({
   smokeMode,
   envPreflightMod,
   parseCloudUpdateDoc,
+  electronNet,
   projectStateMod,
   analyticsLedgerMod,
 }) {
@@ -36,89 +44,81 @@ function registerSystemAndUpdaterIpc({
     return await engine.runDiagnostics();
   });
 
+  const githubFetch = (url, timeoutMs) => {
+    const fetchFn =
+      electronNet && typeof electronNet.fetch === "function" ? electronNet.fetch.bind(electronNet) : fetch;
+    return fetchFn(url, {
+      method: "GET",
+      redirect: "follow",
+      headers: {
+        "User-Agent": `VideoWorkbenchPro/${APP_VERSION}`,
+        Accept: "application/vnd.github+json",
+        "Cache-Control": "no-cache",
+      },
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+  };
+
+  // 拉 GitHub latest release 并解析；失败抛带中文提示的 Error
+  const fetchLatestReleaseInfo = async (localVer) => {
+    let resp;
+    try {
+      resp = await githubFetch(GITHUB_RELEASES_LATEST_API, 10000);
+    } catch (err) {
+      throw new Error(`连不上 GitHub，请检查网络后重试（${String((err && err.message) || err).slice(0, 120)}）`);
+    }
+    if (resp.status === 403 || resp.status === 429) {
+      throw new Error("GitHub 接口限流（请求太频繁），请过一会儿再点「重新检测」");
+    }
+    if (!resp.ok) {
+      throw new Error(`GitHub 返回 HTTP ${resp.status}，暂时查不到新版本，请稍后再试`);
+    }
+    const json = await resp.json();
+    return parseGithubRelease(json, localVer);
+  };
+
   handle("h3:checkAppUpdate", async (payload) => {
     const opts = payload && typeof payload === "object" ? payload : {};
-    const rawDocId = String(opts.docId || CLOUD_UPDATE_DOC_ID).trim();
-    // SEC-261120: 文档 ID 只允许 Google Docs 的字符集，防止拼进 URL 时改写路径/参数
-    const docId = /^[A-Za-z0-9_-]{20,100}$/.test(rawDocId) ? rawDocId : CLOUD_UPDATE_DOC_ID;
     const localVer = String(opts.localVersion || APP_VERSION).trim() || APP_VERSION;
-    const docEditUrl = `https://docs.google.com/document/d/${docId}/edit?tab=t.0`;
-
+    // 旧测试路径保留：mockText 仍走旧 Google 文档解析器
     if (typeof opts.mockText === "string") {
-      return parseCloudUpdateDoc(opts.mockText, localVer, docId);
+      return parseCloudUpdateDoc(opts.mockText, localVer, CLOUD_UPDATE_DOC_ID);
     }
     if (smokeMode && !opts.forceNetwork) {
       return {
         ok: true,
+        source: "github",
         currentVersion: localVer,
         latestVersion: localVer,
         hasUpdate: false,
         unconfiguredDoc: false,
         updateDate: "",
-        downloadUrl: docEditUrl,
-        docUrl: docEditUrl,
+        downloadUrl: GITHUB_RELEASES_PAGE,
+        docUrl: GITHUB_RELEASES_PAGE,
         notes: [],
+        canAutoUpdate: false,
       };
     }
-
-    const exportUrl = `https://docs.google.com/document/d/${docId}/export?format=txt&t=${Date.now()}`;
     try {
-      const fetchFn =
-        isElectronRuntime && electronNet && typeof electronNet.fetch === "function"
-          ? electronNet.fetch.bind(electronNet)
-          : fetch;
-      const resp = await fetchFn(exportUrl, {
-        method: "GET",
-        redirect: "follow",
-        headers: { "Cache-Control": "no-cache", Pragma: "no-cache" },
-        signal: AbortSignal.timeout(7500),
-      });
-      if (!resp.ok) {
-        return {
-          ok: false,
-          currentVersion: localVer,
-          latestVersion: localVer,
-          hasUpdate: false,
-          downloadUrl: docEditUrl,
-          docUrl: docEditUrl,
-          notes: [],
-          error: `HTTP ${resp.status}`,
-        };
-      }
-      const rawText = await resp.text();
-      return parseCloudUpdateDoc(rawText, localVer, docId);
+      return await fetchLatestReleaseInfo(localVer);
     } catch (err) {
       return {
         ok: false,
+        source: "github",
         currentVersion: localVer,
         latestVersion: localVer,
         hasUpdate: false,
-        downloadUrl: docEditUrl,
-        docUrl: docEditUrl,
+        downloadUrl: GITHUB_RELEASES_PAGE,
+        docUrl: GITHUB_RELEASES_PAGE,
         notes: [],
-        error: String((err && err.message) || err || "network error"),
+        canAutoUpdate: false,
+        error: String((err && err.message) || err || "检查更新失败"),
       };
     }
   });
 
-  // 商业级安全覆盖升级：选择新版完整包或轻量覆盖升级包 (.zip)，100% 跳过保留用户短剧项目/记忆库/知识库/账号配置
-  handle("h3:importUpgradeZip", async (payload = {}) => {
-    let zipPath = String((payload && payload.zipPath) || "").trim();
-    if (!zipPath) {
-      if (!dialog || !mainWindow || mainWindow.isDestroyed()) {
-        return { ok: false, canceled: true, error: "当前窗口不可用" };
-      }
-      const pick = await dialog.showOpenDialog(typeof getMainWindow === "function" ? getMainWindow() : null, {
-        title: "选择新版完整包或老客户覆盖升级包 (.zip)",
-        properties: ["openFile"],
-        filters: [{ name: "工作流升级包 (*.zip)", extensions: ["zip"] }],
-      });
-      if (pick.canceled || !pick.filePaths || !pick.filePaths.length) {
-        return { ok: false, canceled: true };
-      }
-      zipPath = pick.filePaths[0];
-    }
-
+  // 覆盖升级执行（手动导入与一键升级共用）：保留个人资料，逻辑同 upgrade_workflow.py
+  const applyUpgradeZip = (zipPath) => {
     const upgScript = path.join(WORKFLOW_ROOT_DIR, "core", "upgrade_workflow.py");
     if (!fs.existsSync(upgScript)) {
       return { ok: false, error: `缺少升级脚本: ${upgScript}` };
@@ -135,16 +135,79 @@ function registerSystemAndUpdaterIpc({
         }
       ).trim();
       const lastLine = out.split(/\r?\n/).filter(Boolean).pop() || "{}";
-      const parsed = JSON.parse(lastLine);
-      return parsed;
+      return JSON.parse(lastLine);
     } catch (err) {
       const raw = String((err && err.stdout) || (err && err.stderr) || (err && err.message) || err);
       try {
         const lastLine = raw.trim().split(/\r?\n/).filter(Boolean).pop() || "";
         if (lastLine.startsWith("{")) return JSON.parse(lastLine);
-      } catch (_swallowErr) { typeof __swallow === "function" && __swallow("ipc_system_and_updater.cjs:registerSystemAndUpdaterIpc", _swallowErr); }
+      } catch (_swallowErr) { typeof __swallow === "function" && __swallow("ipc_system_and_updater.cjs:applyUpgradeZip", _swallowErr); }
       return { ok: false, error: raw.slice(0, 260) };
     }
+  };
+
+  // 一键升级：不信任渲染层传的 URL，内部重新查 latest、重新选资产、校验哈希后覆盖升级
+  handle("h3:downloadAndApplyUpdate", async () => {
+    let tmpZip = "";
+    try {
+      const info = await fetchLatestReleaseInfo(APP_VERSION);
+      if (!info.hasUpdate) {
+        return { ok: false, error: `当前已是最新版本 v${APP_VERSION}，无需升级` };
+      }
+      if (!info.canAutoUpdate || !info.assetUrl) {
+        return { ok: false, error: "最新 Release 里没有可自动安装的覆盖升级包，请打开 GitHub Release 页手动下载" };
+      }
+      let assetHost = "";
+      try { assetHost = new URL(info.assetUrl).hostname; } catch (_swallowErr) { typeof __swallow === "function" && __swallow("ipc_system_and_updater.cjs:downloadAndApplyUpdate", _swallowErr); }
+      if (assetHost !== "github.com") {
+        return { ok: false, error: "升级包下载地址不是 github.com，已拒绝下载" };
+      }
+      const resp = await githubFetch(info.assetUrl, 120000);
+      if (!resp.ok) {
+        return { ok: false, error: `下载升级包失败（HTTP ${resp.status}），请稍后重试或到 GitHub 手动下载` };
+      }
+      const MAX_BYTES = 50 * 1024 * 1024;
+      const buf = Buffer.from(await resp.arrayBuffer());
+      if (buf.length === 0 || buf.length > MAX_BYTES) {
+        return { ok: false, error: `升级包大小异常（${buf.length} 字节），已取消升级` };
+      }
+      if (info.sha256) {
+        const actual = crypto.createHash("sha256").update(buf).digest("hex");
+        if (actual !== info.sha256) {
+          return { ok: false, error: "升级包 SHA256 校验不通过（文件可能损坏或被篡改），已取消升级，请重试" };
+        }
+      }
+      tmpZip = path.join(os.tmpdir(), `h3-update-${info.latestVersion}-${Date.now()}.zip`);
+      fs.writeFileSync(tmpZip, buf);
+      const result = applyUpgradeZip(tmpZip);
+      return { ...result, latestVersion: info.latestVersion, assetName: info.assetName };
+    } catch (err) {
+      return { ok: false, error: String((err && err.message) || err || "一键升级失败") };
+    } finally {
+      if (tmpZip) {
+        try { fs.unlinkSync(tmpZip); } catch (_swallowErr) { typeof __swallow === "function" && __swallow("ipc_system_and_updater.cjs:downloadAndApplyUpdate", _swallowErr); }
+      }
+    }
+  });
+
+  // 商业级安全覆盖升级：选择新版完整包或轻量覆盖升级包 (.zip)，100% 跳过保留用户短剧项目/记忆库/知识库/账号配置
+  handle("h3:importUpgradeZip", async (payload = {}) => {
+    let zipPath = String((payload && payload.zipPath) || "").trim();
+    if (!zipPath) {
+      if (!dialog) {
+        return { ok: false, canceled: true, error: "当前窗口不可用" };
+      }
+      const pick = await dialog.showOpenDialog(typeof getMainWindow === "function" ? getMainWindow() : null, {
+        title: "选择新版完整包或老客户覆盖升级包 (.zip)",
+        properties: ["openFile"],
+        filters: [{ name: "工作流升级包 (*.zip)", extensions: ["zip"] }],
+      });
+      if (pick.canceled || !pick.filePaths || !pick.filePaths.length) {
+        return { ok: false, canceled: true };
+      }
+      zipPath = pick.filePaths[0];
+    }
+    return applyUpgradeZip(zipPath);
   });
 
   handle("h3:relaunchApp", () => {

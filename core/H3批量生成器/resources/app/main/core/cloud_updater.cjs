@@ -1,7 +1,7 @@
 "use strict";
 
 /**
- * 云端版本比对与升级文档解析器（纯无状态核心模块）
+ * 云端版本比对与升级解析器（GitHub Release 为主，旧 Google 文档解析保留兼容）
  */
 
 function compareAppVersions(remoteVer, localVer) {
@@ -107,7 +107,73 @@ function parseCloudUpdateDoc(rawText, localVersion, docId) {
   };
 }
 
+const GITHUB_UPDATE_REPO = "NewEra-NewHumans/-Pro2";
+const GITHUB_RELEASES_LATEST_API = `https://api.github.com/repos/${GITHUB_UPDATE_REPO}/releases/latest`;
+const GITHUB_RELEASES_PAGE = `https://github.com/${GITHUB_UPDATE_REPO}/releases/latest`;
+
+// 从 GitHub Release 资产里挑「老客户覆盖升级包」：小 zip，且名字不带完整包平台标记
+function pickUpgradeAsset(assets) {
+  const list = Array.isArray(assets) ? assets : [];
+  const bad = /(win|mac|portable|setup|macos|windows)/i;
+  const candidates = list.filter((a) => {
+    const name = String((a && a.name) || "");
+    const size = Number((a && a.size) || 0);
+    return /\.zip$/i.test(name) && size > 0 && size < 30 * 1024 * 1024 && !bad.test(name) && a.browser_download_url;
+  });
+  candidates.sort((a, b) => Number(a.size) - Number(b.size));
+  return candidates[0] || null;
+}
+
+function parseGithubRelease(releaseJson, localVersion) {
+  const rel = releaseJson && typeof releaseJson === "object" ? releaseJson : {};
+  const latestVersion = String(rel.tag_name || "").trim().replace(/^[vV]/, "");
+  const htmlUrl = /^https:\/\/github\.com\//.test(String(rel.html_url || "")) ? String(rel.html_url) : GITHUB_RELEASES_PAGE;
+  const asset = pickUpgradeAsset(rel.assets);
+  let sha256 = "";
+  if (asset && typeof asset.digest === "string") {
+    const m = asset.digest.trim().match(/^sha256:([0-9a-fA-F]{64})$/);
+    if (m) sha256 = m[1].toLowerCase();
+  }
+  const body = String(rel.body || "").replace(/\r\n/g, "\n");
+  const notes = [];
+  for (const rawLine of body.split("\n")) {
+    let line = rawLine.trim();
+    if (!line) continue;
+    if (/^#{1,6}\s/.test(line)) continue;
+    if (/^[-=_*]{3,}$/.test(line)) continue;
+    line = line.replace(/^[-•*]\s*/, "").replace(/^\d+[.、)]\s*/, "").replace(/\*\*/g, "").trim();
+    if (!line) continue;
+    if (line.length > 160) line = line.slice(0, 160) + "…";
+    notes.push(line);
+    if (notes.length >= 12) break;
+  }
+  const cmp = latestVersion ? compareAppVersions(latestVersion, localVersion) : 0;
+  return {
+    ok: true,
+    source: "github",
+    currentVersion: localVersion,
+    latestVersion: latestVersion || localVersion,
+    hasUpdate: cmp > 0,
+    unconfiguredDoc: false,
+    updateDate: rel.published_at ? String(rel.published_at).slice(0, 10) : "",
+    downloadUrl: htmlUrl,
+    docUrl: htmlUrl,
+    releaseName: String(rel.name || ""),
+    notes,
+    canAutoUpdate: Boolean(asset),
+    assetName: asset ? String(asset.name || "") : "",
+    assetSize: asset ? Number(asset.size || 0) : 0,
+    assetUrl: asset ? String(asset.browser_download_url || "") : "",
+    sha256,
+  };
+}
+
 module.exports = {
   compareAppVersions,
   parseCloudUpdateDoc,
+  parseGithubRelease,
+  pickUpgradeAsset,
+  GITHUB_UPDATE_REPO,
+  GITHUB_RELEASES_LATEST_API,
+  GITHUB_RELEASES_PAGE,
 };
