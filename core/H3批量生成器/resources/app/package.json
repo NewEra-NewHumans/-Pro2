@@ -1,0 +1,72 @@
+{
+  "name": "h3-studio-pro-desktop",
+  "productName": "H3 Studio Pro",
+  "version": "26.12.20.2",
+  "private": true,
+  "description": "H3 Studio Pro — AI 短剧全能制片工作台 (独立桌面版 · Windows & macOS)",
+  "main": "main.cjs",
+  "author": "H3 Studio Pro Team",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "electron .",
+    "smoke": "electron . --smoke",
+    "build:win": "electron-builder --win --x64",
+    "build:mac": "electron-builder --mac --universal"
+  },
+  "build": {
+    "appId": "com.h3studiopro.desktop",
+    "productName": "H3 Studio Pro",
+    "directories": {
+      "output": "release-build"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "index.html",
+      "main/**/*",
+      "renderer/**/*",
+      "portable_seed.json",
+      "colab_gateway_builtin.cjs",
+      "gdrive_bridge_engine.cjs",
+      "YZ金鱼_MiniMax_H3_Colab_云盘安全版.ipynb",
+      "干爽去BGM终极版.json",
+      "workflow_templates.json",
+      "app_icon.ico",
+      "app_icon.png"
+    ],
+    "win": {
+      "icon": "app_icon.ico",
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "mac": {
+      "icon": "app_icon.png",
+      "category": "public.app-category.video",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ]
+    }
+  }
+}

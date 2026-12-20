@@ -1,0 +1,1844 @@
+/* ==========================================================================
+   自由创作台 · 无限画布 & 双视图切换工匠级样式（100% 映射 app_core.css 三主题令牌）
+   规范：零硬编码色值 · 零全属性过渡 · 4px/8px 光学网格 · tabular-nums · 阻尼弹簧
+   ========================================================================== */
+
+#tab-storyboard {
+  --cs-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --cs-radius-sm: 8px;
+  --cs-radius-md: 12px;
+  --cs-radius-lg: 16px;
+}
+
+.fs-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ==================== 顶部双模式切换条 ==================== */
+.fs-mode-bar {
+  flex: 0 0 auto;
+  height: 48px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--frost-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--frost-rim), 0 4px 16px rgba(0, 0, 0, 0.14);
+  contain: layout style;
+  z-index: 25;
+}
+
+.cs-tbtn-icon {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 7px;
+  justify-content: center;
+  font-size: 13.5px;
+}
+
+.cs-tbtn-icon.is-primary {
+  background: color-mix(in srgb, var(--blue-bright) 22%, var(--panel-2));
+  border-color: color-mix(in srgb, var(--blue-bright) 52%, var(--line));
+  color: var(--text);
+}
+
+.cs-top-dock {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.fs-mode-bar-left,
+.fs-mode-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* 阻尼弹簧分段胶囊 */
+.fs-segmented {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line-soft);
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.fs-seg-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  height: calc(100% - 6px);
+  border-radius: 7px;
+  background: var(--panel-solid);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 var(--frost-rim);
+  transform: translate3d(0, 0, 0);
+  transition: transform 220ms var(--cs-ease-spring);
+  pointer-events: none;
+}
+
+.fs-shell[data-studio-view="form"] .fs-seg-thumb {
+  transform: translate3d(100%, 0, 0);
+}
+
+.fs-seg-btn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 96px;
+  height: 28px;
+  padding: 0 12px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: color 180ms var(--cs-ease-spring), transform 140ms var(--cs-ease-spring);
+}
+
+.fs-seg-btn:hover {
+  color: var(--text);
+}
+
+.fs-seg-btn:active {
+  transform: scale(0.97);
+}
+
+.fs-seg-btn:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+
+.fs-seg-btn.is-active {
+  color: var(--text);
+}
+
+.fs-ico {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* 切换到极速表单时平滑隐藏画布工具组 */
+.fs-shell[data-studio-view="form"] #csTopbarLeftTools,
+.fs-shell[data-studio-view="form"] #csTopbarRightTools {
+  display: none;
+}
+
+/* 视图容器 */
+.fs-view-pane {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 180ms var(--cs-ease-spring);
+}
+
+.fs-view-pane.is-hidden {
+  display: none;
+  opacity: 0;
+}
+
+/* ==================== 画布顶栏按钮与控件 ==================== */
+.cs-topbar-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cs-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--line-soft);
+  margin: 0 2px;
+}
+
+.cs-select {
+  height: 30px;
+  max-width: 180px;
+  padding: 0 10px;
+  border-radius: var(--cs-radius-sm);
+  border: 1px solid var(--line);
+  background: var(--panel-solid);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 160ms var(--cs-ease-spring);
+}
+
+.cs-select:hover,
+.cs-select:focus-visible {
+  border-color: var(--blue);
+  outline: none;
+}
+
+.cs-tbtn {
+  height: 30px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: var(--cs-radius-sm);
+  border: 1px solid var(--line-soft);
+  background: var(--panel-solid);
+  color: var(--text-soft);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 var(--frost-rim);
+  transition:
+    transform 150ms var(--cs-ease-spring),
+    background-color 150ms var(--cs-ease-spring),
+    border-color 150ms var(--cs-ease-spring),
+    color 150ms var(--cs-ease-spring);
+}
+
+.cs-tbtn:hover:not(:disabled) {
+  background: var(--panel-hover);
+  border-color: var(--line);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.cs-tbtn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.cs-tbtn:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+
+.cs-tbtn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.cs-tbtn-accent {
+  background: var(--blue);
+  border-color: transparent;
+  color: var(--text);
+}
+
+.cs-tbtn-accent:hover:not(:disabled) {
+  background: var(--blue-bright);
+  border-color: transparent;
+  color: var(--text);
+}
+
+.cs-tbtn-danger {
+  border-color: color-mix(in srgb, var(--red) 40%, var(--line-soft));
+  color: var(--red);
+}
+
+.cs-tbtn-danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--red) 14%, var(--panel-solid));
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.cs-tbtn.is-active {
+  background: color-mix(in srgb, var(--green) 16%, var(--panel-solid));
+  border-color: color-mix(in srgb, var(--green) 55%, var(--line));
+  color: var(--green);
+}
+
+.cs-hud-pill,
+.cs-zoom-pill {
+  height: 26px;
+  padding: 0 9px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line-soft);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cs-hud-pill.is-busy {
+  background: color-mix(in srgb, var(--blue) 16%, var(--bg-soft));
+  border-color: color-mix(in srgb, var(--blue) 45%, var(--line-soft));
+  color: var(--blue-bright);
+}
+
+.cs-beta-tag {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--amber) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--amber) 45%, transparent);
+  color: var(--amber);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.cs-beta-mini {
+  margin-left: 2px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 18%, transparent);
+  color: var(--amber);
+  font-style: normal;
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+/* ==================== 无限画布视口与点阵 ==================== */
+.cs-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.cs-viewport {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  outline: none;
+  cursor: default;
+  background-color: var(--bg);
+  background-image: radial-gradient(color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.cs-viewport.is-panning {
+  cursor: grabbing;
+}
+
+.cs-viewport.is-space {
+  cursor: grab;
+}
+
+.cs-viewport.is-drag-over {
+  box-shadow: inset 0 0 0 2px var(--blue);
+}
+
+.cs-world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.cs-wires {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.cs-wire-path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--blue-bright) 72%, var(--line));
+  stroke-width: 2;
+  stroke-linecap: round;
+  pointer-events: stroke;
+  cursor: pointer;
+  transition: stroke 160ms var(--cs-ease-spring), stroke-width 160ms var(--cs-ease-spring);
+}
+
+.cs-wire-path:hover {
+  stroke: var(--red);
+  stroke-width: 2.8;
+}
+
+.cs-wire-path.is-flowing-base {
+  stroke: color-mix(in srgb, var(--blue-bright) 72%, var(--line));
+  stroke-width: 2;
+}
+
+.cs-wire-comet-needle {
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.cs-wire-preview {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 2.2;
+  stroke-dasharray: 6 4;
+  pointer-events: none;
+}
+
+.cs-marquee {
+  position: absolute;
+  border: 1.5px solid var(--blue);
+  background: color-mix(in srgb, var(--blue) 12%, transparent);
+  border-radius: 6px;
+  pointer-events: none;
+  z-index: 30;
+}
+
+/* ==================== 节点卡片（三层海拔景深） ==================== */
+.cs-node {
+  position: absolute;
+  width: 276px;
+  border-radius: var(--cs-radius-md);
+  background: var(--panel-solid);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md), inset 0 1px 0 var(--frost-rim);
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+  transition:
+    border-color 160ms var(--cs-ease-spring),
+    box-shadow 160ms var(--cs-ease-spring);
+}
+
+.cs-node.is-inline-params {
+  width: 324px;
+}
+
+.cs-inline-params {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-top: 8px;
+  margin-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  user-select: text;
+}
+
+.cs-inline-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 5px 8px;
+}
+
+.cs-inline-thumbs {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.cs-inline-thumb {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.cs-sidebar-thumbs-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  margin-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cs-sidebar-thumbs-strip .cs-inline-thumb {
+  width: 36px;
+  height: 36px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease;
+}
+
+.cs-sidebar-thumbs-strip .cs-inline-thumb:hover {
+  transform: translateY(-1px);
+  border-color: var(--blue-bright);
+}
+
+.cs-inline-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.cs-inline-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.cs-inline-field > span {
+  font-size: 10.5px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.cs-inline-field .cs-input {
+  padding: 5px 8px;
+  font-size: 11.5px;
+  border-radius: 7px;
+}
+
+.cs-inline-field textarea.cs-input {
+  min-height: 62px;
+  resize: vertical;
+  line-height: 1.45;
+  font-family: inherit;
+}
+
+.cs-inline-params .cs-cam-grid {
+  gap: 4px;
+}
+
+.cs-inline-params .cs-cam-pill {
+  padding: 3px 7px;
+  font-size: 10.5px;
+}
+
+#csVideoParamsModeBtn.is-inline-on {
+  border-color: color-mix(in srgb, var(--blue-bright) 55%, transparent);
+  background: color-mix(in srgb, var(--blue-bright) 16%, transparent);
+  color: var(--blue-bright);
+}
+
+.cs-node:hover {
+  border-color: color-mix(in srgb, var(--blue) 50%, var(--line));
+}
+
+.cs-node.is-selected {
+  border-color: var(--blue);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--blue) 28%, transparent),
+    var(--shadow-lg),
+    inset 0 1px 0 var(--frost-rim);
+  z-index: 10;
+}
+
+.cs-node.is-running {
+  border-color: var(--cyan);
+}
+
+.cs-node.is-error {
+  border-color: var(--red);
+}
+
+.cs-node-head {
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--line-soft);
+  border-radius: var(--cs-radius-md) var(--cs-radius-md) 0 0;
+  background: var(--panel-2-solid);
+  cursor: move;
+}
+
+.cs-node-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cs-node-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.cs-node-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cs-node-badge {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  background: var(--bg-soft);
+  color: var(--muted);
+  border: 1px solid var(--line-soft);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cs-node-badge.is-running {
+  background: color-mix(in srgb, var(--blue) 18%, var(--bg-soft));
+  color: var(--blue-bright);
+  border-color: color-mix(in srgb, var(--blue) 45%, transparent);
+}
+
+.cs-node-badge.is-done {
+  background: color-mix(in srgb, var(--green) 16%, var(--bg-soft));
+  color: var(--green);
+  border-color: color-mix(in srgb, var(--green) 42%, transparent);
+}
+
+.cs-node-badge.is-error {
+  background: color-mix(in srgb, var(--red) 16%, var(--bg-soft));
+  color: var(--red);
+  border-color: color-mix(in srgb, var(--red) 42%, transparent);
+}
+
+.cs-node-body {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+.cs-node-preview-text {
+  max-height: 76px;
+  overflow: hidden;
+  line-height: 1.5;
+  color: var(--text-soft);
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.cs-node-preview-text.is-empty {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.cs-node-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.cs-chip {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line-soft);
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cs-chip.is-engine {
+  color: var(--blue-bright);
+  border-color: color-mix(in srgb, var(--blue) 35%, var(--line-soft));
+}
+
+.cs-media-frame {
+  position: relative;
+  width: 100%;
+  height: 156px;
+  border-radius: var(--cs-radius-sm);
+  overflow: hidden;
+  background: var(--bg-soft);
+  border: 1px solid var(--line-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cs-media-frame.is-portrait {
+  height: 320px;
+}
+
+.cs-media-frame.is-square {
+  height: 224px;
+}
+
+.cs-media-frame.is-landscape {
+  height: 156px;
+}
+
+.cs-media-frame.is-empty {
+  height: 140px;
+}
+
+.cs-media-frame.is-auto-img {
+  height: auto;
+  min-height: 120px;
+  max-height: 340px;
+}
+
+.cs-media-frame img,
+.cs-media-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.cs-media-frame.is-auto-img img {
+  width: 100%;
+  height: auto;
+  max-height: 340px;
+  object-fit: contain;
+}
+
+.cs-media-placeholder {
+  text-align: center;
+  padding: 12px;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.cs-progress-bar {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  overflow: hidden;
+}
+
+.cs-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--blue);
+  transform-origin: left center;
+  transition: transform 240ms var(--cs-ease-spring);
+}
+
+.cs-node-foot {
+  padding: 8px 10px;
+  border-top: 1px solid var(--line-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.cs-mini-btn {
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1px solid var(--line-soft);
+  background: var(--bg-soft);
+  color: var(--text-soft);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition:
+    transform 140ms var(--cs-ease-spring),
+    background-color 140ms var(--cs-ease-spring),
+    border-color 140ms var(--cs-ease-spring);
+}
+
+.cs-mini-btn:hover {
+  background: var(--panel-hover);
+  border-color: var(--line);
+  color: var(--text);
+}
+
+.cs-mini-btn:active {
+  transform: scale(0.96);
+}
+
+.cs-mini-btn.is-primary {
+  background: var(--blue);
+  border-color: transparent;
+  color: var(--text);
+}
+
+.cs-mini-btn.is-primary:hover {
+  background: var(--blue-bright);
+}
+
+.cs-mini-btn.is-danger {
+  color: var(--red);
+  border-color: color-mix(in srgb, var(--red) 40%, var(--line-soft));
+}
+
+/* 输入/输出端口圆点 */
+.cs-port {
+  position: absolute;
+  top: 22px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--panel-solid);
+  border: 2px solid var(--blue);
+  cursor: crosshair;
+  z-index: 4;
+  transition: transform 150ms var(--cs-ease-spring), background-color 150ms var(--cs-ease-spring);
+}
+
+.cs-port:hover {
+  transform: scale(1.28);
+  background: var(--blue);
+}
+
+.cs-port-in {
+  left: -8px;
+}
+
+.cs-port-out {
+  right: -8px;
+}
+
+/* ==================== 3秒上手空状态引导卡 ==================== */
+.cs-empty-guide {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(520px, 90%);
+  padding: 28px 28px 22px;
+  border-radius: var(--cs-radius-lg);
+  background: var(--panel-solid);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 var(--frost-rim);
+  text-align: center;
+  z-index: 5;
+}
+
+.cs-empty-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--blue) 14%, var(--bg-soft));
+  border: 1px solid color-mix(in srgb, var(--blue) 35%, transparent);
+  color: var(--blue-bright);
+  font-size: 11.5px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.cs-empty-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.cs-empty-sub {
+  margin: 0 0 18px;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.cs-empty-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.cs-empty-btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel-2-solid);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 160ms var(--cs-ease-spring), background-color 160ms var(--cs-ease-spring);
+}
+
+.cs-empty-btn:hover {
+  background: var(--panel-hover);
+  transform: translateY(-1px);
+}
+
+.cs-empty-btn:active {
+  transform: scale(0.97);
+}
+
+.cs-empty-btn.is-primary {
+  background: var(--blue);
+  border-color: transparent;
+}
+
+.cs-empty-btn.is-primary:hover {
+  background: var(--blue-bright);
+}
+
+.cs-empty-tips {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ==================== 底部快捷添加悬浮胶囊 ==================== */
+.cs-float-dock {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 14px;
+  background: var(--frost-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 var(--frost-rim);
+  z-index: 15;
+}
+
+.cs-dock-btn {
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: transform 150ms var(--cs-ease-spring), background-color 150ms var(--cs-ease-spring), color 150ms var(--cs-ease-spring);
+}
+
+.cs-dock-btn:hover {
+  background: var(--panel-hover);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.cs-dock-btn:active {
+  transform: scale(0.96);
+}
+
+.cs-dock-btn.is-primary {
+  background: color-mix(in srgb, var(--blue) 22%, var(--panel-solid));
+  border-color: color-mix(in srgb, var(--blue) 45%, transparent);
+  color: var(--blue-bright);
+}
+
+.cs-dock-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--line-soft);
+}
+
+/* ==================== 右侧属性检查器 ==================== */
+.cs-inspector {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  bottom: 12px;
+  width: 372px;
+  background: var(--frost-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid color-mix(in srgb, var(--glass-border) 42%, transparent);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  z-index: 24;
+  box-shadow: var(--shadow-lg), inset 0 1px 0 color-mix(in srgb, var(--frost-rim) 35%, transparent);
+  overflow: hidden;
+  contain: layout paint;
+  animation: csInspectorFloatIn 180ms var(--cs-ease-spring);
+}
+
+@keyframes csInspectorFloatIn {
+  from {
+    opacity: 0;
+    transform: translateX(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.cs-inspector.is-closed {
+  display: none;
+}
+
+.cs-inspector-head {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cs-inspector-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.cs-icon-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--line-soft);
+  background: var(--bg-soft);
+  color: var(--muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 150ms var(--cs-ease-spring), color 150ms var(--cs-ease-spring);
+}
+
+.cs-icon-btn:hover {
+  background: var(--panel-hover);
+  color: var(--text);
+}
+
+.cs-inspector-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cs-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.cs-field-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+
+.cs-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--cs-radius-sm);
+  border: 1px solid var(--line-soft);
+  background: var(--bg-soft);
+  color: var(--text-soft);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+
+.cs-toggle-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+
+/* RH 官网三档算力执行按钮组（Lite/Standard · Lite/Plus · Ultra-6000D） */
+.cs-tier-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.cs-tier-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 7px 4px;
+  border-radius: var(--cs-radius-sm);
+  border: 1px solid var(--line-soft);
+  background: var(--bg-soft);
+  color: var(--muted);
+  cursor: pointer;
+  transition: transform 140ms var(--cs-ease-spring), background-color 150ms var(--cs-ease-spring), border-color 150ms var(--cs-ease-spring), color 150ms var(--cs-ease-spring);
+}
+
+.cs-tier-btn:hover {
+  background: var(--panel-hover);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.cs-tier-btn:active {
+  transform: scale(0.97);
+}
+
+.cs-tier-name {
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cs-tier-sub {
+  font-size: 10px;
+  opacity: 0.78;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-tier-btn.is-default.is-on {
+  background: color-mix(in srgb, var(--green) 18%, var(--panel-solid));
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.cs-tier-btn.is-plus.is-on {
+  background: color-mix(in srgb, var(--amber) 18%, var(--panel-solid));
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.cs-tier-btn.is-ultra.is-on {
+  background: color-mix(in srgb, var(--orange) 20%, var(--panel-solid));
+  border-color: var(--orange);
+  color: var(--orange-bright);
+}
+
+.cs-input,
+.cs-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border-radius: var(--cs-radius-sm);
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12.5px;
+  line-height: 1.4;
+  transition: border-color 160ms var(--cs-ease-spring);
+}
+
+select.cs-input {
+  height: 36px;
+  padding: 0 26px 0 10px;
+  line-height: normal;
+  text-overflow: ellipsis;
+}
+
+.cs-textarea {
+  min-height: 92px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.cs-input:focus,
+.cs-textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+}
+
+.cs-cam-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cs-cam-toggle-btn {
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--line-soft);
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms var(--cs-ease-spring), color 150ms var(--cs-ease-spring), border-color 150ms var(--cs-ease-spring);
+}
+
+.cs-cam-toggle-btn:hover {
+  background: var(--panel-hover);
+  color: var(--text);
+  border-color: var(--line);
+}
+
+.cs-cam-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cs-cam-grid.is-collapsed {
+  display: none;
+}
+
+.cs-cam-pill {
+  padding: 4px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--line-soft);
+  background: var(--bg-soft);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms var(--cs-ease-spring), border-color 150ms var(--cs-ease-spring), color 150ms var(--cs-ease-spring);
+}
+
+.cs-cam-pill.is-on {
+  background: color-mix(in srgb, var(--blue) 18%, var(--bg-soft));
+  border-color: var(--blue);
+  color: var(--blue-bright);
+}
+
+/* ==================== 右键建节点菜单 & Beta API 弹窗 ==================== */
+.cs-context-menu {
+  position: fixed;
+  min-width: 184px;
+  padding: 6px;
+  border-radius: var(--cs-radius-md);
+  background: var(--panel-solid);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 var(--frost-rim);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cs-ctx-item {
+  height: 32px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: background-color 140ms var(--cs-ease-spring);
+}
+
+.cs-ctx-item:hover {
+  background: var(--panel-hover);
+}
+
+.cs-ctx-sep {
+  height: 1px;
+  background: var(--line-soft);
+  margin: 4px 2px;
+}
+
+.cs-modal-mask {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, var(--bg) 68%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 80;
+}
+
+.cs-modal-card {
+  width: min(480px, 92vw);
+  border-radius: var(--cs-radius-lg);
+  background: var(--panel-solid);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 var(--frost-rim);
+  overflow: hidden;
+}
+
+.cs-modal-head {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cs-modal-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cs-modal-hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.cs-modal-foot {
+  padding: 12px 16px;
+  border-top: 1px solid var(--line-soft);
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.cs-test-msg {
+  font-size: 12px;
+  min-height: 18px;
+  color: var(--muted);
+}
+
+.cs-test-msg.is-ok {
+  color: var(--green);
+}
+
+.cs-test-msg.is-err {
+  color: var(--red);
+}
+
+/* ==================== 自由画布快捷键说明浮层 ==================== */
+.cs-shortcuts-popover {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  z-index: 45;
+  width: min(640px, calc(100vw - 36px));
+  max-height: calc(100% - 28px);
+  overflow-y: auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  padding: 12px 14px 14px;
+  color: var(--text);
+  animation: csShortcutsIn 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-shortcuts-popover[hidden] {
+  display: none !important;
+}
+
+@keyframes csShortcutsIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cs-shortcuts-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.cs-shortcuts-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.cs-shortcuts-close {
+  border: 1px solid var(--line-soft);
+  background: var(--panel-2);
+  color: var(--muted);
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.cs-shortcuts-close:hover {
+  color: var(--text);
+  border-color: var(--line);
+}
+
+.cs-shortcuts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+}
+
+.cs-shortcuts-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cs-shortcuts-group-wide {
+  grid-column: 1 / -1;
+  padding-top: 8px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.cs-shortcuts-group-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.cs-shortcuts-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.cs-shortcut-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.cs-kbd-wrap {
+  min-width: 92px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.cs-shortcuts-inline .cs-kbd-wrap {
+  min-width: auto;
+}
+
+.cs-shortcuts-popover kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* ==================== 检查器：画布图片快选连线面板 ==================== */
+.cs-img-picker-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.cs-img-picker-toggle {
+  flex: 1 1 auto;
+  min-width: 0;
+  justify-content: center;
+  font-weight: 600;
+  padding: 0 8px;
+}
+
+.cs-img-picker-hint {
+  flex: 0 0 auto;
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.cs-img-picker-panel {
+  margin-top: 8px;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--panel-2);
+  border: 1px solid var(--line-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cs-img-picker-search {
+  width: 100%;
+  font-size: 12px;
+  padding: 5px 8px;
+}
+
+.cs-img-picker-empty {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 14px 6px;
+}
+
+.cs-img-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.cs-img-pick-card {
+  border: 1.5px solid var(--line-soft);
+  background: var(--panel);
+  border-radius: 8px;
+  padding: 4px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  transition: border-color 0.14s ease, transform 0.12s ease, box-shadow 0.14s ease;
+}
+
+.cs-img-pick-card:hover {
+  border-color: var(--blue-bright);
+  transform: translateY(-1px);
+}
+
+.cs-img-pick-card.is-linked {
+  border-color: var(--blue-bright);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--blue-bright) 45%, transparent);
+}
+
+.cs-img-pick-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 5px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cs-img-pick-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cs-img-pick-badge {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--blue-bright);
+  color: rgba(255, 255, 255, 0.98);
+  font-size: 10.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.cs-img-pick-name {
+  font-size: 10.5px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==================== 极简纯图节点与精简节点样式 ==================== */
+.cs-node.is-pure-image-node {
+  width: auto;
+  min-width: 120px;
+  max-width: 276px;
+  overflow: visible;
+  background: transparent;
+  border-color: color-mix(in srgb, var(--line) 75%, transparent);
+}
+
+.cs-node-body.is-pure-img-body {
+  padding: 0;
+  gap: 0;
+}
+
+.cs-media-frame.is-pure-img {
+  position: relative;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  background: transparent;
+  border-radius: calc(var(--cs-radius-md) - 1px);
+  overflow: hidden;
+  border: none;
+}
+
+.cs-media-frame.is-pure-img img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 274px;
+  max-height: 320px;
+  object-fit: cover;
+}
+
+.cs-pure-img-caption {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.94);
+  background: rgba(12, 16, 26, 0.66);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.cs-media-frame.cs-media-minimal {
+  min-height: 76px;
+}
+
+.cs-minimal-ico {
+  font-size: 22px;
+  opacity: 0.7;
+}
+
+.cs-node-preview-text.cs-preview-compact {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 11.5px;
+}
+
+/* ==================== 右侧面板左侧弹出的磨砂大选图浮层 ==================== */
+.cs-img-picker-drawer {
+  position: absolute;
+  top: 12px;
+  right: 368px;
+  bottom: 12px;
+  width: min(580px, calc(100% - 392px));
+  min-width: 300px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--frost-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 var(--frost-rim);
+  contain: layout paint;
+  animation: csShortcutsIn 170ms var(--cs-ease-spring);
+}
+
+.cs-img-picker-drawer[hidden] {
+  display: none !important;
+}
+
+.cs-img-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.cs-img-drawer-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cs-img-drawer-title span {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-img-drawer-grid {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  align-content: start;
+  padding-right: 4px;
+}
+
+.cs-img-pick-thumb.is-large {
+  aspect-ratio: 9 / 14;
+}
+
+/* 视频节点音频输入口 + 音频紫线 + 顶栏节点整理下拉菜单（全主题通用基础样式） */
+.cs-port-audio-in {
+  top: 68px;
+  width: 15px;
+  height: 15px;
+  left: -8px;
+  border-color: var(--violet);
+  background: var(--panel-solid);
+  color: var(--violet);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--violet) 20%, transparent);
+}
+.cs-port-audio-in svg {
+  width: 8.5px;
+  height: 8.5px;
+  pointer-events: none;
+}
+.cs-port-audio-in:hover {
+  transform: scale(1.22);
+  background: var(--violet);
+  color: var(--text);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--violet) 30%, transparent);
+}
+.cs-wire-path.is-audio-wire {
+  stroke: color-mix(in srgb, var(--violet) 78%, var(--line));
+  stroke-dasharray: none;
+}
+.cs-arrange-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.cs-arrange-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 264px;
+  padding: 6px;
+  border-radius: 10px;
+  background: var(--panel-solid);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lg, 0 16px 40px rgba(0, 0, 0, 0.35));
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px) scale(0.96);
+  transform-origin: top left;
+  transition: opacity 0.18s ease, transform 0.24s var(--cs-ease-spring);
+  z-index: 120;
+}
+.cs-arrange-menu.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+.cs-arrange-title {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 4px 8px 5px;
+  letter-spacing: 0.03em;
+}
+.cs-arrange-item {
+  width: 100%;
+  text-align: left;
+  padding: 7px 9px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+.cs-arrange-item strong {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+.cs-arrange-item span {
+  font-size: 10.5px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.cs-arrange-item:hover {
+  background: color-mix(in srgb, var(--blue-bright) 12%, transparent);
+  border-color: color-mix(in srgb, var(--blue-bright) 28%, transparent);
+}
