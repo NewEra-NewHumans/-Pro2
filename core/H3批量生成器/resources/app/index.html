@@ -3125,7 +3125,7 @@
   </div>
 </div>
 
-<!-- 云端版本更新通知模态框 -->
+<!-- GitHub 版本更新通知模态框 -->
 <div class="modal-backdrop" id="updateModal" onclick="this.style.display='none'">
   <div class="modal-card" style="width:560px;" onclick="event.stopPropagation()">
     <div class="modal-header">
@@ -3134,8 +3134,8 @@
           <svg class="svg-ic"><use href="#ic-sparkles"></use></svg>
         </div>
         <div>
-          <h3 class="modal-title-text" id="updateModalTitle">云端版本更新检测</h3>
-          <div class="modal-sub-text" id="updateModalSub">基于 Google Drive 云端升级文档实时同步</div>
+          <h3 class="modal-title-text" id="updateModalTitle">软件版本更新检测</h3>
+          <div class="modal-sub-text" id="updateModalSub">基于 GitHub Release 实时同步</div>
         </div>
       </div>
       <button class="modal-close-btn" onclick="document.getElementById('updateModal').style.display='none'" title="关闭">
@@ -3149,13 +3149,9 @@
           <svg class="svg-ic"><use href="#ic-refresh"></use></svg>
           <span>重新检测</span>
         </button>
-        <button class="btn" onclick="openCloudUpdateDoc()" title="在浏览器打开 Google Docs 软件升级文档">
+        <button class="btn" onclick="openCloudUpdateDoc()" title="在浏览器打开 GitHub Release 页面">
           <svg class="svg-ic"><use href="#ic-link"></use></svg>
-          <span>升级文档</span>
-        </button>
-        <button class="btn" onclick="copyUpdateDocTemplate()" id="btnCopyUpdateTpl" title="复制标准升级文档内容，可直接粘贴到你的 Google 文档里">
-          <svg class="svg-ic"><use href="#ic-copy"></use></svg>
-          <span>复制模板</span>
+          <span>GitHub Release 页</span>
         </button>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -3164,7 +3160,7 @@
         </button>
         <button class="btn btn-primary" onclick="openCloudUpdateDownload()" id="btnOpenUpdateDownload" style="flex-shrink:0;white-space:nowrap;">
           <svg class="svg-ic"><use href="#ic-rocket"></use></svg>
-          <span>前往云盘下载</span>
+          <span>⬇️ 一键下载并升级</span>
         </button>
       </div>
     </div>

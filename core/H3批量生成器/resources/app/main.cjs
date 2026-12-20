@@ -6369,6 +6369,7 @@ function registerIpcHandlers() {
     smokeMode,
     envPreflightMod,
     parseCloudUpdateDoc,
+    electronNet,
     projectStateMod,
     analyticsLedgerMod,
   });

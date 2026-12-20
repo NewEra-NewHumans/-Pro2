@@ -129,6 +129,7 @@ contextBridge.exposeInMainWorld("h3Studio", {
   runDiagnostics: () => ipcRenderer.invoke("h3:runDiagnostics"),
   checkAppUpdate: (payload) => ipcRenderer.invoke("h3:checkAppUpdate", payload),
   importUpgradeZip: (payload) => ipcRenderer.invoke("h3:importUpgradeZip", payload),
+  downloadAndApplyUpdate: () => ipcRenderer.invoke("h3:downloadAndApplyUpdate"),
   relaunchApp: () => ipcRenderer.invoke("h3:relaunchApp"),
   getEnvPreflight: () => ipcRenderer.invoke("h3:getEnvPreflight"),
   getStoryboards: () => ipcRenderer.invoke("h3:getStoryboards"),
