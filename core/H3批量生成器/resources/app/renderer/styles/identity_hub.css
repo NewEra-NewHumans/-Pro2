@@ -1,0 +1,1014 @@
+/* 统一身份账号池（Identity Hub · 沙盒独立版）工匠级样式 */
+
+/* 账号账本多页签（全部账号 / Flow / GPT / Grok / RunningHub / Dreamina）自适应底线滑块与高亮 */
+#accEngineFlipScene.acc-engine-flip-scene {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+  width: auto !important;
+  grid-template-columns: none !important;
+}
+#accEngineFlipScene.acc-engine-flip-scene .acc-engine-tab-btn {
+  width: auto !important;
+  padding: 0 11px !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+}
+#accEngineFlipScene.acc-engine-flip-scene .acc-engine-slider-pill {
+  left: 0 !important;
+  width: var(--ihub-slider-w, 88px) !important;
+  transform: translateX(var(--ihub-slider-x, 0px)) !important;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), width 0.26s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+html[data-ui-shell="studio"]:not(#st) #accEngineFlipScene .acc-engine-tab-btn,
+#accEngineFlipScene .acc-engine-tab-btn {
+  color: var(--st-text-2, #94a3b8) !important;
+}
+html[data-ui-shell="studio"]:not(#st) #accEngineFlipScene .acc-engine-tab-btn.is-ledger-active,
+#accEngineFlipScene .acc-engine-tab-btn.is-ledger-active {
+  color: var(--st-text, #f8fafc) !important;
+  font-weight: 600 !important;
+}
+.ihub-ledger-cnt {
+  font-variant-numeric: tabular-nums;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  opacity: 0.82;
+}
+
+.ihub-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ihub-sandbox-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(16, 185, 129, 0.08));
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  font-size: 12.5px;
+  color: #cbd5e1;
+}
+
+.ihub-sandbox-banner strong {
+  color: #7dd3fc;
+}
+
+.ihub-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ihub-filter-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ihub-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, color 0.18s ease;
+}
+
+.ihub-filter-pill:hover {
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.ihub-filter-pill:active {
+  transform: scale(0.98);
+}
+
+.ihub-filter-pill.is-active {
+  background: rgba(56, 189, 248, 0.18);
+  color: #e0f2fe;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.ihub-num {
+  font-variant-numeric: tabular-nums;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ihub-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ihub-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e2e8f0;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.ihub-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
+  transform: translateY(-1px);
+}
+
+.ihub-btn:active {
+  transform: scale(0.98);
+}
+
+.ihub-btn:focus-visible,
+.ihub-filter-pill:focus-visible,
+.ihub-cap-chip:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.ihub-btn-primary {
+  background: linear-gradient(135deg, #2563eb, #0284c7);
+  border-color: rgba(125, 211, 252, 0.4);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.ihub-btn-primary:hover {
+  background: linear-gradient(135deg, #3b82f6, #0ea5e9);
+}
+
+.ihub-btn-danger {
+  color: #fda4af;
+  border-color: rgba(244, 63, 94, 0.32);
+  background: rgba(244, 63, 94, 0.1);
+}
+
+.ihub-btn-danger.is-armed {
+  background: #e11d48;
+  color: #fff;
+  border-color: #fb7185;
+}
+
+.ihub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 14px;
+  padding-bottom: 32px;
+}
+
+.ihub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(18, 24, 36, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+}
+
+.ihub-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.ihub-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ihub-type-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.ihub-type-tag.is-hub {
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+}
+
+.ihub-type-tag.is-single {
+  background: rgba(168, 85, 247, 0.18);
+  color: #d8b4fe;
+}
+
+.ihub-card-title {
+  margin: 6px 0 2px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.ihub-card-meta {
+  font-size: 12px;
+  color: #94a3b8;
+  font-variant-numeric: tabular-nums;
+}
+
+.ihub-caps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ihub-cap-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  color: #cbd5e1;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.ihub-cap-chip:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.ihub-cap-chip.is-ready {
+  border-color: rgba(16, 185, 129, 0.38);
+  background: rgba(16, 185, 129, 0.09);
+}
+
+.ihub-cap-chip.is-cooldown {
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.ihub-cap-chip.is-disabled {
+  opacity: 0.5;
+}
+
+.ihub-cap-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ihub-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ihub-dot.ready { background: #10b981; box-shadow: 0 0 8px rgba(16, 185, 129, 0.65); }
+.ihub-dot.needs_login { background: #64748b; }
+.ihub-dot.cooldown { background: #f59e0b; }
+.ihub-dot.unbound { background: #334155; }
+
+.ihub-cap-stat {
+  font-size: 11px;
+  color: #94a3b8;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ihub-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.ihub-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 48px 24px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  color: #94a3b8;
+}
+
+.ihub-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  background: rgba(4, 7, 13, 0.72);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.ihub-modal {
+  width: 100%;
+  max-width: 460px;
+  background: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  color: #e2e8f0;
+}
+
+.ihub-modal h3 {
+  margin: 0 0 14px;
+  font-size: 16px;
+}
+
+.ihub-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.ihub-field label {
+  font-size: 12px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.ihub-field input,
+.ihub-field select {
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f8fafc;
+  font-size: 13px;
+}
+
+.ihub-type-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.ihub-type-choice {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  color: #cbd5e1;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.ihub-type-choice.is-selected {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+  color: #f8fafc;
+}
+
+/* 账号卡内嵌 2FA 实时验证码胶囊 */
+.ihub-totp-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  background: rgba(99, 102, 241, 0.12);
+  border: 1px dashed rgba(129, 140, 248, 0.42);
+}
+
+.ihub-totp-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  color: #a5b4fc;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), color 0.16s ease;
+}
+
+.ihub-totp-copy-btn:hover {
+  color: #e0e7ff;
+  transform: translateY(-1px);
+}
+
+.ihub-totp-copy-btn:active {
+  transform: scale(0.98);
+}
+
+/* ==================== 小工具 Tab：身份验证器卡片（还原极简卡片美学） ==================== */
+.totp-widget-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 6px 4px;
+}
+
+.totp-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--st-text, #f8fafc);
+}
+
+.totp-lock-ic {
+  width: 20px;
+  height: 20px;
+  color: #6366f1;
+}
+
+.totp-offline-tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.16);
+  color: #a5b4fc;
+}
+
+.totp-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--st-text-2, #94a3b8);
+}
+
+.totp-mini-btn {
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  background: rgba(99, 102, 241, 0.1);
+  color: #a5b4fc;
+  border-radius: 7px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease;
+}
+
+.totp-mini-btn:hover {
+  background: rgba(99, 102, 241, 0.22);
+}
+
+.totp-secret-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--st-text, #f8fafc);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.totp-secret-input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+.totp-code-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 92px;
+  padding: 16px 12px;
+  border-radius: 14px;
+  border: 1.5px dashed rgba(129, 140, 248, 0.38);
+  background: rgba(99, 102, 241, 0.07);
+  cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.totp-code-box:hover {
+  border-color: #6366f1;
+  background: rgba(99, 102, 241, 0.13);
+  transform: translateY(-1px);
+}
+
+.totp-code-box:active {
+  transform: scale(0.985);
+}
+
+.totp-code-text {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #6366f1;
+  line-height: 1.1;
+}
+
+.totp-code-text.is-placeholder {
+  color: #475569;
+}
+
+.totp-code-text.is-err {
+  font-size: 16px;
+  color: #f87171;
+  letter-spacing: 0;
+}
+
+.totp-copy-hint {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.totp-timer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--st-text-2, #94a3b8);
+}
+
+.totp-remain-sec {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--st-text, #e2e8f0);
+}
+
+.totp-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18);
+  overflow: hidden;
+}
+
+.totp-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4f46e5, #6366f1);
+  transition: width 0.25s linear, background-color 0.2s ease;
+}
+
+.totp-progress-fill.is-urgent {
+  background: linear-gradient(90deg, #f59e0b, #ef4444);
+}
+
+.totp-saved-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.totp-saved-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.totp-saved-chip.is-active {
+  border-color: #6366f1;
+  background: rgba(99, 102, 241, 0.18);
+}
+
+.totp-saved-pick,
+.totp-saved-del {
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 11.5px;
+  cursor: pointer;
+  padding: 3px 8px;
+}
+
+.totp-saved-del {
+  padding: 3px 7px 3px 4px;
+  color: #94a3b8;
+}
+
+.totp-saved-del.is-armed {
+  background: #e11d48;
+  color: #fff;
+}
+
+/* ==================== 统一账号池：极简紧凑列表视图（主次清晰 · 零冗余噪音） ==================== */
+.ihub-view-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.ihub-view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.ihub-view-btn.is-active {
+  background: rgba(255, 255, 255, 0.11);
+  color: #f8fafc;
+}
+
+.ihub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 32px;
+}
+
+.ihub-list-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 348px 112px auto;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 16px;
+  border-radius: 12px;
+  background: rgba(18, 24, 36, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ihub-list-row:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(24, 32, 48, 0.84);
+}
+
+.ihub-row-id {
+  min-width: 0;
+}
+
+.ihub-row-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ihub-row-email {
+  margin-top: 2px;
+  font-size: 12px;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ihub-row-caps {
+  display: grid;
+  grid-template-columns: 108px 72px 72px 72px;
+  align-items: center;
+  gap: 8px;
+}
+
+.ihub-mini-cap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  box-sizing: border-box;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.03);
+  color: #64748b;
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.ihub-mini-cap:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #e2e8f0;
+}
+
+.ihub-mini-cap.is-ready {
+  border-color: rgba(16, 185, 129, 0.32);
+  background: rgba(16, 185, 129, 0.1);
+  color: #e2e8f0;
+}
+
+.ihub-mini-cap.is-cooldown {
+  border-color: rgba(245, 158, 11, 0.4);
+  background: rgba(245, 158, 11, 0.1);
+  color: #fde68a;
+}
+
+.ihub-row-totp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+}
+
+.ihub-row-totp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px dashed rgba(129, 140, 248, 0.4);
+  background: rgba(99, 102, 241, 0.1);
+  color: #a5b4fc;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.ihub-row-totp-pill:hover {
+  background: rgba(99, 102, 241, 0.2);
+  color: #e0e7ff;
+}
+
+.ihub-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ihub-row-btn-ghost {
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: transparent;
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.ihub-row-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #f8fafc;
+}
+
+.ihub-row-btn-ghost.is-del:hover {
+  border-color: rgba(244, 63, 94, 0.4);
+  color: #fda4af;
+}
+
+.ihub-row-btn-ghost.is-armed {
+  background: #e11d48;
+  border-color: #fb7185;
+  color: #fff;
+}
+
+/* ==================== 跑片调度总控：引擎顶部极简状态小横线（无 glow · 工作态普通闪烁） ==================== */
+@keyframes ihubEngineBarBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.16; }
+}
+
+html[data-ui-shell="studio"]:not(#st) #tab-accounts #dispatchStrategyBar .dispatch-strat-btn {
+  position: relative !important;
+  overflow: hidden !important;
+  height: 36px !important;
+  padding: 4px 12px 1px 10px !important;
+  align-items: center !important;
+}
+
+html[data-ui-shell="studio"]:not(#st) #tab-accounts #dispatchStrategyBar .dispatch-strat-btn .pro-prio-badge {
+  display: none !important;
+}
+
+html[data-ui-shell="studio"]:not(#st) #tab-accounts #dispatchStrategyBar .dispatch-strat-btn .sw-led-bar {
+  display: block !important;
+  position: absolute !important;
+  top: 4px !important;
+  left: 50% !important;
+  right: auto !important;
+  width: 10px !important;
+  height: 2px !important;
+  transform: translateX(-50%) !important;
+  border-radius: 999px !important;
+  background: var(--st-text-3, #64748b) !important;
+  opacity: 0.45 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  pointer-events: none !important;
+  transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, background-color 0.2s ease !important;
+}
+
+html[data-ui-shell="studio"]:not(#st) #tab-accounts #dispatchStrategyBar .dispatch-strat-btn.is-on .sw-led-bar {
+  width: 26px !important;
+  height: 2.5px !important;
+  background: var(--st-accent, var(--blue-bright, #60a5fa)) !important;
+  opacity: 1 !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+html[data-ui-shell="studio"]:not(#st) #tab-accounts #dispatchStrategyBar .dispatch-strat-btn.is-working .sw-led-bar {
+  width: 26px !important;
+  height: 2.5px !important;
+  background: var(--st-accent, var(--blue-bright, #60a5fa)) !important;
+  box-shadow: none !important;
+  filter: none !important;
+  animation: ihubEngineBarBlink 0.95s ease-in-out infinite !important;
+}
+
+/* ==================== 浅色主题（data-pro-white="1"）全套高对比适配 ==================== */
+:root[data-pro-white="1"] .seg-edge-badges-row .seg-ch-tag,
+html[data-pro-white="1"] .seg-edge-badges-row .seg-ch-tag {
+  background: #eef2ff !important;
+  color: #3730a3 !important;
+  border: 1px solid rgba(79, 70, 229, 0.24) !important;
+  box-shadow: none !important;
+}
+
+:root[data-pro-white="1"] .seg-edge-badges-row .seg-ch-tag:hover,
+html[data-pro-white="1"] .seg-edge-badges-row .seg-ch-tag:hover {
+  background: #e0e7ff !important;
+  border-color: rgba(79, 70, 229, 0.42) !important;
+}
+
+:root[data-pro-white="1"] .seg-edge-badges-row .seg-wf-tag,
+html[data-pro-white="1"] .seg-edge-badges-row .seg-wf-tag {
+  background: #f1f5f9 !important;
+  color: #334155 !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  box-shadow: none !important;
+}
+
+:root[data-pro-white="1"] .seg-edge-badges-row .seg-edge-coin-badge,
+html[data-pro-white="1"] .seg-edge-badges-row .seg-edge-coin-badge {
+  background: #fef3c7 !important;
+  color: #92400e !important;
+  border: 1px solid rgba(217, 119, 6, 0.28) !important;
+  box-shadow: none !important;
+}
+
+:root[data-pro-white="1"] .ihub-view-switch,
+html[data-pro-white="1"] .ihub-view-switch {
+  background: #f1f5f9;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+:root[data-pro-white="1"] .ihub-view-btn,
+html[data-pro-white="1"] .ihub-view-btn {
+  color: #64748b;
+}
+
+:root[data-pro-white="1"] .ihub-view-btn.is-active,
+html[data-pro-white="1"] .ihub-view-btn.is-active {
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+:root[data-pro-white="1"] .ihub-list-row,
+html[data-pro-white="1"] .ihub-list-row,
+:root[data-pro-white="1"] .ihub-card,
+html[data-pro-white="1"] .ihub-card {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+:root[data-pro-white="1"] .ihub-list-row:hover,
+html[data-pro-white="1"] .ihub-list-row:hover {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.18);
+}
+
+:root[data-pro-white="1"] .ihub-row-name,
+html[data-pro-white="1"] .ihub-row-name,
+:root[data-pro-white="1"] .ihub-card-title,
+html[data-pro-white="1"] .ihub-card-title {
+  color: #0f172a;
+}
+
+:root[data-pro-white="1"] .ihub-mini-cap,
+html[data-pro-white="1"] .ihub-mini-cap,
+:root[data-pro-white="1"] .ihub-cap-chip,
+html[data-pro-white="1"] .ihub-cap-chip {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.1);
+  color: #64748b;
+}
+
+:root[data-pro-white="1"] .ihub-mini-cap.is-ready,
+html[data-pro-white="1"] .ihub-mini-cap.is-ready,
+:root[data-pro-white="1"] .ihub-cap-chip.is-ready,
+html[data-pro-white="1"] .ihub-cap-chip.is-ready {
+  background: #ecfdf5;
+  border-color: rgba(16, 185, 129, 0.32);
+  color: #065f46;
+}
+
+:root[data-pro-white="1"] .ihub-row-btn-ghost,
+html[data-pro-white="1"] .ihub-row-btn-ghost,
+:root[data-pro-white="1"] .ihub-btn:not(.ihub-btn-primary):not(.ihub-btn-danger),
+html[data-pro-white="1"] .ihub-btn:not(.ihub-btn-primary):not(.ihub-btn-danger) {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.14);
+  color: #334155;
+}
+
+:root[data-pro-white="1"] .ihub-row-totp-pill,
+html[data-pro-white="1"] .ihub-row-totp-pill {
+  background: #eef2ff;
+  border-color: rgba(99, 102, 241, 0.35);
+  color: #4338ca;
+}
+
+:root[data-pro-white="1"] .ihub-modal,
+html[data-pro-white="1"] .ihub-modal {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+:root[data-pro-white="1"] .ihub-field input,
+html[data-pro-white="1"] .ihub-field input,
+:root[data-pro-white="1"] .ihub-field select,
+html[data-pro-white="1"] .ihub-field select,
+:root[data-pro-white="1"] .totp-secret-input,
+html[data-pro-white="1"] .totp-secret-input {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.15);
+}
+
+:root[data-pro-white="1"] .totp-code-box,
+html[data-pro-white="1"] .totp-code-box {
+  background: #f5f7ff;
+  border-color: rgba(99, 102, 241, 0.28);
+}
