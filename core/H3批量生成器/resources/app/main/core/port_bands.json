@@ -1,0 +1,39 @@
+{
+  "version": "1.0",
+  "description": "企业级多引擎浏览器沙盒端口频段单一真相表（Node.js 与 Python 共读，严禁跨引擎共用端口）",
+  "fallback_browser_port": 9222,
+  "bands": {
+    "flow": {
+      "start": 21000,
+      "end": 21999,
+      "label": "Google Flow"
+    },
+    "dreamina": {
+      "start": 22000,
+      "end": 22999,
+      "label": "Dreamina (Seedance / Seedream)"
+    },
+    "gpt": {
+      "start": 23000,
+      "end": 23999,
+      "label": "ChatGPT (GPT 生图)"
+    },
+    "grok": {
+      "start": 24000,
+      "end": 24999,
+      "label": "Grok (生图/视频)"
+    },
+    "rh_web": {
+      "start": 25000,
+      "end": 25999,
+      "label": "RunningHub Web 沙盒"
+    },
+    "identity_hub": {
+      "start": 26000,
+      "end": 26999,
+      "label": "Identity Hub 统一全能号池"
+    }
+  },
+  "reserved_start": 27000,
+  "reserved_end": 29999
+}

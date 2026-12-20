@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "h3-workbench-mcp": {
+      "command": "python",
+      "args": ["-u", "core/workbench_mcp_server.py"]
+    }
+  }
+}

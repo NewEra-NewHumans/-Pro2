@@ -1,0 +1,17 @@
+# 个人数据与凭据，绝不入库/分享
+.env
+.env.*
+!.env.example
+.runtime/
+.sandbox_runtime/
+workspace_data/
+短剧项目/
+记忆库/
+pro_accounts_meta.json
+unified_accounts_sandbox.json
+feedback_config.json
+workbench_mcp_bridge.json
+*.pem
+*.key
+*.p12
+__pycache__/
